@@ -1,3 +1,5 @@
+ #ProjetoTriagem
+
 def intToBin(num):
     if num == 0:
         return "0"
@@ -12,15 +14,26 @@ def binToInt(texto):
     return int(texto.strip(), 2)
 
 
-class Node:
-    def __init__(self, data):
-        self.data = data
-        self.left = None
-        self.right = None
+class Paciente:
+    def __init__(self, nome, sintoma, prioridade):
+        self.nome = nome
+        self.sintoma = sintoma
+        self.prioridade = prioridade
 
+    def __lt__(self, other):
+        if isinstance(other, Paciente):
+            return self.prioridade < other.prioridade
+        return self.prioridade < other
 
-if __name__ == "__main__":
-    no = Node(10)
-    print(no.data)
-    print(intToBin(10))
-    print(binToInt("1010"))
+    def __gt__(self, other):
+        if isinstance(other, Paciente):
+            return self.prioridade > other.prioridade
+        return self.prioridade > other
+
+    def __eq__(self, other):
+        if isinstance(other, Paciente):
+            return self.prioridade == other.prioridade
+        return self.prioridade == other
+
+    def __str__(self):
+        return f"[P{self.prioridade} | bin:{intToBin(self.prioridade)}] {self.nome} - {self.sintoma}"
