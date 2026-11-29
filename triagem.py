@@ -37,3 +37,10 @@ class Paciente:
 
     def __str__(self):
         return f"[P{self.prioridade} | bin:{intToBin(self.prioridade)}] {self.nome} - {self.sintoma}"
+
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
