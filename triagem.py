@@ -123,3 +123,101 @@ class BinaryTree:
         while current.left is not None:
             current = current.left
         return current
+
+
+def menu():
+    triagem = BinaryTree()
+
+    while True:
+        print("\nSISTEMA DE TRIAGEM (ABB): ")
+        print("1 - Cadastrar paciente")
+        print("2 - Buscar paciente por prioridade")
+        print("3 - Listar pacientes ordenados por prioridade")
+        print("4 - Encaminhar / remover paciente por prioridade")
+        print("5 - Converter código/prioridade (Int <-> Binário)")
+        print("0 - Sair")
+
+        opcao = input("Escolha uma opção: ").strip()
+
+        if opcao == "1":
+            while True:
+                nome = input("Digite o nome do paciente: ").strip()
+                sintoma = input("Digite o sintoma principal: ").strip()
+                try:
+                    prioridade = int(input("Digite a prioridade (número inteiro, ex.: 1 a 5): ").strip())
+                    if not nome or not sintoma:
+                        print("Erro: nome e sintoma não podem ficar vazios.")
+                    else:
+                        triagem.insert(Paciente(nome, sintoma, prioridade))
+                        print("Paciente cadastrado na triagem!")
+                except ValueError:
+                    print("Erro: digite um número inteiro válido para a prioridade.")
+
+                continuar = input("Deseja cadastrar outro paciente? (s/n): ").strip().lower()
+                if continuar != "s":
+                    break
+
+        elif opcao == "2":
+            if triagem.isEmpty():
+                print("A árvore de triagem está vazia.")
+                continue
+            try:
+                prioridade = int(input("Prioridade para buscar: ").strip())
+                encontrado = triagem.search(prioridade)
+                if encontrado:
+                    print("Encontrado:", encontrado)
+                else:
+                    print("Nenhum paciente encontrado com essa prioridade.")
+            except ValueError:
+                print("Erro: digite um número inteiro válido.")
+
+        elif opcao == "3":
+            if triagem.isEmpty():
+                print("Nenhum paciente na triagem no momento.")
+            else:
+                print("\n--- Pacientes ordenados por prioridade ---")
+                triagem.inOrder()
+
+        elif opcao == "4":
+            if triagem.isEmpty():
+                print("A árvore de triagem está vazia. Nada para remover.")
+                continue
+            try:
+                prioridade = int(input("Prioridade do paciente a remover: ").strip())
+                if triagem.search(prioridade) is None:
+                    print("Paciente não encontrado para remoção.")
+                else:
+                    triagem.remove(prioridade)
+                    print("Paciente removido da árvore.")
+            except ValueError:
+                print("Erro: digite um número inteiro válido.")
+
+        elif opcao == "5":
+            print("a) Inteiro para binário")
+            print("b) Binário para inteiro")
+            sub = input("Escolha (a/b): ").strip().lower()
+            if sub == "a":
+                try:
+                    valor = int(input("Digite um número inteiro: ").strip())
+                    print("Binário:", intToBin(valor))
+                except ValueError:
+                    print("Erro: digite um número inteiro válido.")
+            elif sub == "b":
+                texto = input("Digite um número binário (ex.: 101): ").strip()
+                try:
+                    print("Inteiro:", binToInt(texto))
+                except ValueError:
+                    print("Erro: texto binário inválido (use apenas 0 e 1).")
+            else:
+                print("Sub-opção inválida.")
+
+        elif opcao == "0":
+            print("Encerrando sistema de triagem.")
+            break
+
+        else:
+            print("Opção inválida. Tente novamente.")
+
+
+if __name__ == "__main__":
+    menu()
